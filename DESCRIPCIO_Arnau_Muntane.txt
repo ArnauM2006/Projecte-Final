@@ -1,0 +1,41 @@
+Projecte Final Arnau Muntané SIS2B
+
+
+Requisit previ:
+- VirtualBox instal·lat a Windows.
+- VBoxManage.exe disponible (normalment a: C:\Program Files\Oracle\VirtualBox\VBoxManage.exe).
+  Recomanació: afegir aquesta ruta al PATH o executar PowerShell des d'una consola on VBoxManage funcioni.
+
+1) vmcreate_Arnau_Muntane.ps1
+   Què fa:
+   - Crea una nova màquina virtual a VirtualBox (sense disc).
+   - Configura paràmetres bàsics (RAM, VRAM, boot).
+   - Activa i configura 8 adaptadors de xarxa (nic1..nic8) amb el mode indicat.
+
+   Execució:
+   - Interactiva (pregunta nom i carpeta):
+       .\vmcreate_Arnau_Muntane.ps1
+   - Amb paràmetres:
+       .\vmcreate_Arnau_Muntane.ps1 -VMName "VM-Prova" -BaseFolder "C:\VMs" -OSType "Other_64" -MemoryMB 2048 -NicMode nat
+
+   Notes:
+   - La VM es crea com a "hardware" base. La instal·lació del sistema operatiu es pot fer manualment des de VirtualBox.
+   - Modes de xarxa disponibles a l'script: nat, bridged, hostonly, intnet, none.
+
+2) vm_power_Arnau_Muntane.ps1
+   Què fa:
+   - Permet encendre màquines virtuals, desar-ne l'estat i aturar-les.
+   - Es pot aplicar a una o diverses VM (noms separats per comes).
+   - Inclou accions:
+       Start      -> engega la VM (per defecte headless)
+       SaveState  -> desa l'estat (pausa/hiberna la VM)
+       PowerOff   -> atura forçadament
+       ACPIOff    -> envia el botó d'apagat ACPI (tancament més net)
+
+   Execució:
+   - Interactiva:
+       .\vm_power_Arnau_Muntane.ps1
+   - Amb paràmetres:
+       .\vm_power_Arnau_Muntane.ps1 -Action Start -VMNames "VM1","VM2" -StartType headless
+       .\vm_power_Arnau_Muntane.ps1 -Action SaveState -VMNames "VM1"
+       .\vm_power_Arnau_Muntane.ps1 -Action PowerOff -VMNames "VM1"
